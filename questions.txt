@@ -1,0 +1,17 @@
+Please analyze the uploaded CSV dataset, compute simple summary statistics, and produce a plot.
+
+Tasks:
+- Load the CSV file.
+- Compute descriptive stats for numeric columns.
+- Create a scatter plot of x vs y with a dotted red linear regression line, labeled axes, and title.
+- Return the result strictly in the following JSON template.
+
+Template:
+```json
+{
+  "summary": "",
+  "plot": ""
+}
+```
+
+

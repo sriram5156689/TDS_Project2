@@ -177,7 +177,8 @@ def _read_csv_like(path: str) -> pd.DataFrame:
         # Try duckdb as fallback for robustness
         if duckdb is not None:
             try:
-                return duckdb.sql(f"SELECT * FROM read_csv_auto('{path.replace("'", "''")}')").df()
+                escaped = path.replace("'", "''")
+                return duckdb.sql(f"SELECT * FROM read_csv_auto('{escaped}')").df()
             except Exception:
                 pass
         return pd.DataFrame()
@@ -187,7 +188,8 @@ def _read_parquet(path: str) -> pd.DataFrame:
     # Prefer duckdb for broad codec support without optional deps
     if duckdb is not None:
         try:
-            return duckdb.sql(f"SELECT * FROM parquet_scan('{path.replace("'", "''")}')").df()
+            escaped = path.replace("'", "''")
+            return duckdb.sql(f"SELECT * FROM parquet_scan('{escaped}')").df()
         except Exception:
             pass
     try:
